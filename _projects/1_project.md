@@ -7,6 +7,24 @@ importance: 1
 category: work
 ---
 
+<style>
+  .uav-media-row figure {
+    margin: 0;
+    background: transparent;
+  }
+  .uav-media-row picture,
+  .uav-media-row img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center 35%;
+  }
+  .uav-media-row figcaption {
+    margin-top: 0.4rem;
+  }
+</style>
+
 ### Overview
 A lab team project on onboard perception for autonomous public-safety patrol drones, addressing the computational bottleneck of top-down multi-person pose estimation on embedded hardware.
 
@@ -20,7 +38,7 @@ A lab team project on onboard perception for autonomous public-safety patrol dro
 - **Companion Computer & Sensors:** NVIDIA Jetson Orin Nano 8GB, Intel RealSense D455 (RGB-D), Livox MID-360 (3D LiDAR), Optical Flow & Rangefinder
 - **Software & Deployment:** Python, C++, PyTorch, ONNX Runtime (CUDA EP), TensorRT, ROS 2, CVAT
 
-<div class="row justify-content-center mt-2 mb-3">
+<div class="row justify-content-center mt-2 mb-3 uav-media-row">
   <div class="col-md-6 mx-auto" style="max-width: 380px;">
     {% include figure.liquid path="assets/img/projects/uav/hardware_topdown.png" class="img-fluid rounded z-depth-1" zoomable=true alt="Onboard hardware integration top-down view" caption="Image source: QUAD." %}
   </div>
