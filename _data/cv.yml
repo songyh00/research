@@ -39,14 +39,14 @@ cv:
         location: Anyang, KR
         start_date: 2026-03
         end_date: Present
-        summary: Research on real-time onboard computer vision and autonomous flight perception for public-safety patrol UAVs.
+        summary: Real-time onboard perception for public-safety patrol UAVs, running on NVIDIA Jetson Orin Nano 8GB.
         highlights:
-          - "Led person detection (YOLO26n), multi-object tracking (TrackTrack), and 2D pose estimation (pretrained RTMPose-s)."
-          - "Reduced ID switches from 974 (default ByteTrack) to 77 (tuned TrackTrack), and cut tracking latency from 133.89 to 45.56 ms with Shared-GMC."
-          - "Integrated the team's modules into a single pipeline, deployed it on Jetson Orin Nano 8GB, and ran the on-device experiments."
+          - "Led person detection (YOLO26n), tracking (TrackTrack), and 2D pose estimation (pretrained RTMPose-s)."
           - "Built a multi-source detection dataset (VisDrone, NOMAD, Okutama); on a single 1,800-frame aerial sequence, person AP50 rose from 39.0% to 83.5% and IDF1 from 53.8 to 79.5 over a VisDrone-only baseline."
-          - "Team result: risk-priority scheduling cut pose estimation calls by 73.6% and raised throughput from 2.07 to 4.21 FPS in a 39-person scene (recall 71.3% to 70.5%)."
-          - "Contributed to planning outdoor flight tests (PX4 Offboard) with the team."
+          - "Reduced ID switches from 974 (default ByteTrack) to 77 (tuned TrackTrack), and cut tracking latency from 133.89 to 45.56 ms with Shared-GMC."
+          - "Integrated the team's modules into a single pipeline, deployed it on Jetson, and ran the on-device experiments."
+          - "**Team result:** risk-priority scheduling cut pose estimation calls by 73.6% and false lying detections by 50% (84 → 42), and raised throughput from 2.07 to 4.21 FPS in a 39-person scene (recall 71.3% to 70.5%). It also halved median time-to-first-pose against round-robin (32 → 16 frames) in a 138-person benchmark."
+          - "**Team result:** completed 5 of 8 scripted PX4 Offboard missions outdoors (helped plan the flights)."
           - "Currently investigating occlusion-aware active vision and 3D LiDAR/RGB-D perception."
 
     Publications:
@@ -62,15 +62,28 @@ cv:
         summary: 'Sang Woo Youn\*, **Yu Hyeon Song**\*, Seong Uk Kim\*, Hyun Seong Kang\*, Kyoung Ok Yang†<br>\*Co-first authors, †Corresponding author'
 
     Projects:
-      - name: Risk-Priority Selective Pose Estimation for On-Device Patrol UAVs
-        summary: Risk-aware inference scheduling and human action recognition pipeline deployed on NVIDIA Jetson Orin Nano.
-        start_date: 2026-03
+      - name: RoomWalk 3D
+        url: https://github.com/songyh00/roomwalk3d
+        start_date: 2026-12
         end_date: Present
+        summary: Floor plan image to walkable 3D room (individual project, in development)
         highlights:
-          - "My role: person detection, multi-object tracking, 2D pose estimation, module integration, and Jetson deployment."
-          - "Team result: cut false lying detections by 50% (84 → 42) compared with full pose estimation."
-          - "Team result: halved median time-to-first-pose (32 → 16 frames) compared with round-robin scheduling in a 138-person multi-stream benchmark."
-          - "Team result: completed 5 of 8 scripted PX4 Offboard missions (5m/10m hover, lateral shift, return) in outdoor tests."
+          - "Trained a U-Net (MiT-B2 encoder) on CubiCasa5K using masks parsed from its SVGs (IoU: room 0.907, wall 0.801)."
+          - "Improved the mask-to-3D vectorizer without retraining: success on single-floor test plans rose from 78.4% to 91.4%, where success means keeping at least 85% of the predicted rooms and walls."
+
+      - name: SoonStack
+        url: https://github.com/songyh00/soon-stack
+        date: 2026-12
+        summary: iPhone reminder app with an on-device Korean parser (individual project)
+        highlights:
+          - "Trained a 54,760-parameter character-level BiLSTM and ran it in the app as an int8 model; fully correct parses rose from 39% (rules) to 64–66% on a 100-sentence benchmark written by AI."
+
+      - name: Next-Day PM2.5 Forecasting
+        url: https://github.com/songyh00/pm25-forecasting
+        date: 2026-12
+        summary: Six-model comparison (team course project)
+        highlights:
+          - "Built the shared leak-free dataset and evaluation protocol, and trained Linear Regression and Random Forest; the gap between Linear Regression (MAE 5.24) and the best model, an LSTM (5.17), was not statistically significant."
 
     Skills:
       - name: Programming Languages
