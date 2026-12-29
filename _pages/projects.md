@@ -2,10 +2,10 @@
 layout: page
 title: projects
 permalink: /projects/
-description: Research projects on on-device perception and autonomous UAVs.
+description: Lab research and projects in computer vision, on-device AI, and machine learning.
 nav: true
 nav_order: 3
-display_categories: [work]
+display_categories: [research, projects]
 horizontal: false
 ---
 

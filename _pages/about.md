@@ -30,6 +30,8 @@ My research focuses on **on-device computer vision** and **Physical AI** for aut
 
 Currently, I am expanding my research toward **Active Vision (occlusion-aware re-observation and autonomous viewpoint adjustment)**, **3D Vision / LiDAR-RGB-D SLAM**, and **Embodied AI** for autonomous driving and broader robotic platforms.
 
+Outside the lab, I build AI systems from data to interface, including [RoomWalk 3D]({{ '/projects/2_roomwalk/' | relative_url }}), which turns a floor plan into a walkable 3D room, and [SoonStack]({{ '/projects/3_soonstack/' | relative_url }}), a reminder app with an on-device Korean parser. You can also explore my work in an [interactive 3D portfolio](https://songyh00.github.io/) (in Korean).
+
 ### Research Interests
 - **On-Device & Real-Time AI:** Risk-aware inference scheduling, model optimization, and embedded deployment (Jetson Orin Nano, CUDA, TensorRT/ONNX, ROS 2)
 - **Active Vision & Perception:** Re-observation under occlusion/uncertainty, aerial human detection, multi-object tracking, and skeleton-based action recognition

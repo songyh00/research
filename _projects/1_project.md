@@ -4,7 +4,7 @@ title: Risk-Priority Selective Pose Estimation for On-Device Patrol UAVs
 description: On-device risk-aware inference scheduling and human action recognition on NVIDIA Jetson Orin Nano
 img: assets/img/projects/uav/flight_test.png
 importance: 1
-category: work
+category: research
 ---
 
 <style>
@@ -29,8 +29,9 @@ category: work
 A lab team project on onboard perception for autonomous public-safety patrol drones, addressing the computational bottleneck of top-down multi-person pose estimation on embedded hardware.
 
 ### My Role
-- Led person detection, multi-object tracking, and 2D pose estimation (RTMPose-s).
+- Led person detection, multi-object tracking, and 2D pose estimation (pretrained RTMPose-s).
 - Integrated all modules, deployed the pipeline on Jetson Orin Nano, and ran the on-device experiments.
+- Joined the outdoor flight tests and helped plan the flight scenarios.
 - Teammates developed the box posture model, risk-priority scheduler, skeleton-based action recognition, and flight-control code.
 
 ### Hardware & System Stack
@@ -48,7 +49,7 @@ A lab team project on onboard perception for autonomous public-safety patrol dro
 </div>
 
 ### Vision AI Pipeline
-1. **Detection & Motion-Compensated Tracking:** Fine-tuned `YOLO26n` + `TrackTrack` with Shared Global Motion Compensation (`sparseOptFlow`), reducing ID switches from **974 → 77** and tracking latency from **133.89 ms → 45.56 ms**.
+1. **Detection & Motion-Compensated Tracking:** Fine-tuned `YOLO26n` + tuned `TrackTrack`, reducing ID switches from **974** (default ByteTrack) to **77**. Shared Global Motion Compensation (`sparseOptFlow`) separately cut tracking latency from **133.89 ms → 45.56 ms**.
 2. **Box Posture Model (BPM):** Lightweight `MobileNetV3-Small (0.75x)` trained with Hard Negative mining to extract standing/sitting/lying cues for all tracked persons.
 3. **Risk-Priority Scheduler (RPS):** Allocates top-down pose estimation budget ($K$ persons/frame) based on risk score rise ($\Delta v_i$), bounding-box aspect-ratio change ($r_i$), waiting time ($w_i$), and crowd density ($m_i$).
 4. **Skeleton-Based Decision:** `RTMPose-s` → `ST-GCN++` (16-frame normalized keypoint sequence) with camera-compensated motion veto.
@@ -57,8 +58,8 @@ A lab team project on onboard perception for autonomous public-safety patrol dro
   {% include figure.liquid path="assets/img/projects/uav/pipeline_flow.png" class="img-fluid rounded z-depth-1" zoomable=true alt="Interim vision AI pipeline flow diagram" caption="Vision AI pipeline flow." %}
 </div>
 
-### Quantitative Results (NVIDIA Jetson Orin Nano 8GB)
-Evaluated at 1280×720 resolution (ONNX Runtime FP32).
+### Quantitative Results
+Detection metrics cover four Aeriform test videos with 8 lying events. FPS was measured on an NVIDIA Jetson Orin Nano 8GB at 1280×720 (ONNX Runtime FP32).
 
 | Condition | Pose Calls | Events Found | Recall (%) | False LY | Jetson FPS (39 / 7 ppl) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -69,7 +70,7 @@ Evaluated at 1280×720 resolution (ONNX Runtime FP32).
 
 - **RPS vs. Round-Robin:** While Round-Robin has higher raw FPS and slightly higher recall on the main split, RPS reduces false lying detections (**79 → 42**) and enables event detection in crowded 138-person multi-stream runs (**0/15 → 3–5 events/run**).
 - **Crowded Multi-Stream Benchmark (138 people/frame, 15 events, $K=1$):** Compared with Round-Robin, cut median time-to-first-pose from **32 → 16 frames** and median revisit interval for lying persons from **332 → 57 frames**.
-- **Outdoor Flight Verification:** Conducted 8 PX4 Offboard flight missions (ascent, 5m/10m hover, lateral shift, return, and landing) with onboard RGB logging and ULog telemetry analysis.
+- **Outdoor Flight Verification:** Attempted 8 scripted PX4 Offboard missions (ascent, 5m/10m hover, lateral shift, return, and landing), 5 of which completed normally. Two were aborted after failing to reach the target, and one was not accepted by the flight controller.
 
 ### Next Research Direction
 - **Active Vision (Re-observation):** Autonomous viewpoint adjustment and hovering re-verification when targets are occluded or lying vertically along the camera axis.
