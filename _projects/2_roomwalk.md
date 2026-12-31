@@ -2,7 +2,7 @@
 layout: page
 title: RoomWalk 3D
 description: Turning a floor plan image into a walkable 3D room for testing furniture layouts
-img: assets/img/projects/roomwalk/tworoom.jpg
+img: assets/img/projects/roomwalk/hero.jpg
 importance: 1
 category: projects
 ---
@@ -13,7 +13,7 @@ An individual project. RoomWalk 3D detects walls, doors, windows, and rooms in a
 [Try the web demo](https://songyh00.github.io/roomwalk3d/) · [Watch the video (1 min)](https://songyh00.github.io/roomwalk3d/demo.mp4) · [View the code](https://github.com/songyh00/roomwalk3d)
 
 <div class="mt-3 mb-4 mx-auto" style="max-width: 760px;">
-  {% include figure.liquid path="assets/img/projects/roomwalk/repair.jpg" class="img-fluid rounded z-depth-1" zoomable=true alt="RoomWalk 3D suggesting a layout for a two-room sample, with the walkable floor in green" caption="A two-room sample where a desk blocked the bedroom. Moving two items raises the walkable area (green) from 59% to 79%." %}
+  {% include figure.liquid path="assets/img/projects/roomwalk/hero.jpg" class="img-fluid rounded z-depth-1" zoomable=true alt="RoomWalk 3D on a laptop, showing a furnished 3D room next to its floor plan" caption="A furnished 3D room next to its floor plan. Floor plan: CubiCasa5K (CC BY-NC 4.0)." %}
 </div>
 
 ### What I Built
@@ -22,6 +22,10 @@ An individual project. RoomWalk 3D detects walls, doors, windows, and rooms in a
 3. **Vectorization:** Converts the predicted mask into walls, openings, and rooms in meters, with a 2D view for checking the result.
 4. **Walkability Analysis:** Updates the reachable area, the narrowest passage, and furniture conflicts as items move.
 5. **Layout Optimization:** Fixes a blocked layout by moving as few items as possible, or proposes up to three full arrangements in the browser.
+
+<div class="mt-3 mb-4 mx-auto" style="max-width: 760px;">
+  {% include figure.liquid path="assets/img/projects/roomwalk/repair.jpg" class="img-fluid rounded z-depth-1" zoomable=true alt="RoomWalk 3D suggesting a layout for a two-room sample, with the walkable floor in green" caption="A two-room sample where a desk blocked the bedroom. Moving two items raises the walkable area (green) from 59% to 79%." %}
+</div>
 
 ### Results
 **Korean floor plans.** Evaluated on 467 held-out AI Hub sheets (234 with wall, door, and window labels, 233 with room labels).
