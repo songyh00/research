@@ -63,13 +63,14 @@ cv:
 
     Projects:
       - name: RoomWalk 3D
-        url: https://github.com/songyh00/roomwalk3d
+        url: https://songyh00.github.io/roomwalk3d/
         start_date: 2026-12
-        end_date: Present
-        summary: Floor plan image to walkable 3D room (individual project, in development)
+        end_date: 2027-01
+        summary: Floor plan image to walkable 3D room, with a web demo (individual project)
         highlights:
-          - "Trained a U-Net (MiT-B2 encoder) on CubiCasa5K using masks parsed from its SVGs (IoU: room 0.907, wall 0.801)."
-          - "Improved the mask-to-3D vectorizer without retraining: success on single-floor test plans rose from 78.4% to 91.4%, where success means keeping at least 85% of the predicted rooms and walls."
+          - "Trained a U-Net (MiT-B2 encoder) on CubiCasa5K, then fine-tuned it on Korean plans from AI Hub using a loss for partially labeled sheets; on held-out Korean plans, room F1 rose from 0.731 to 0.857, wall IoU from 0.653 to 0.768."
+          - "Prevented leakage by grouping 25,027 sheets with many near-duplicates into 2,196 homes before splitting."
+          - "Improved the mask-to-3D vectorizer without retraining: on single-floor CubiCasa5K test plans, scenes keeping at least 85% of the predicted rooms and walls rose from 78.4% to 91.4%."
 
       - name: SoonStack
         url: https://github.com/songyh00/soon-stack
